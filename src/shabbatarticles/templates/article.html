@@ -1,0 +1,67 @@
+{% if title %}
+<h1 class="article-title">{{ title }}</h1>
+{% endif %}
+
+{% if author %}
+<p class="article-author">{{ author }}</p>
+{% if mode == 'aesthetic' %}
+<div class="ornamental-divider">&#x2022; &nbsp; &#x2022; &nbsp; &#x2022;</div>
+{% else %}
+<hr class="author-rule">
+{% endif %}
+{% endif %}
+
+{% set ns = namespace(in_list=false) %}
+{% for block in blocks %}
+
+{% if block.type == 'list_item' %}
+  {% if not ns.in_list %}
+  <ul class="article-list">
+  {% set ns.in_list = true %}
+  {% endif %}
+    <li class="{% if block.is_hebrew %}rtl{% endif %}">{{ block.html | safe }}</li>
+
+{% else %}
+  {% if ns.in_list %}
+  </ul>
+  {% set ns.in_list = false %}
+  {% endif %}
+
+  {% if block.type == 'heading' %}
+  <h2 class="section-heading {% if block.is_hebrew %}rtl{% endif %}">
+    {{ block.html | safe }}
+  </h2>
+
+  {% elif block.type == 'subheading' %}
+  <h3 class="subsection-heading {% if block.is_hebrew %}rtl{% endif %}">
+    {{ block.html | safe }}
+  </h3>
+
+  {% elif block.type == 'blockquote' or block.is_source_citation %}
+  <blockquote class="{% if block.is_hebrew %}rtl{% endif %}{% if block.is_source_citation %} source-citation{% endif %}">
+    {{ block.html | safe }}
+  </blockquote>
+
+  {% elif block.type == 'footnote' %}
+  <p class="footnote {% if block.is_hebrew %}rtl{% endif %}">
+    {{ block.html | safe }}
+  </p>
+
+  {% elif block.type == 'endmatter' %}
+  <p class="endmatter {% if block.is_hebrew %}rtl{% endif %}">
+    {{ block.html | safe }}
+  </p>
+
+  {% else %}
+  {# Regular paragraph #}
+  <p class="body-text {% if block.is_hebrew %}rtl{% endif %}">
+    {{ block.html | safe }}
+  </p>
+  {% endif %}
+
+{% endif %}
+{% endfor %}
+
+{% if ns.in_list %}
+</ul>
+{% endif %}
