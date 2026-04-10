@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>{{ css | safe }}</style>
+</head>
+<body>
+  {% for article_html in articles %}
+    <article class="article{% if loop.index > 1 %} page-break{% endif %}">
+      {{ article_html | safe }}
+    </article>
+  {% endfor %}
+</body>
+</html>

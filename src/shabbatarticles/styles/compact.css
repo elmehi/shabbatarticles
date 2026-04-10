@@ -1,0 +1,127 @@
+/* =============================================================
+   Compact mode — maximise text per page
+   ============================================================= */
+
+@font-face {
+  font-family: 'TNR';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT');
+}
+
+@page {
+  size: letter;
+  margin: 0.75in 0.75in 0.6in 0.75in;
+
+  @bottom-center {
+    content: counter(page);
+    font-family: 'TNR', 'Times New Roman', Georgia, serif;
+    font-size: 9pt;
+    color: #999999;
+  }
+}
+
+body {
+  font-family: 'TNR', 'Times New Roman', Georgia, serif;
+  font-size: 11pt;
+  line-height: 1.15;
+  color: #1a1a1a;
+}
+
+article.page-break {
+  page-break-before: always;
+}
+
+h1.article-title {
+  font-size: 13pt;
+  font-weight: bold;
+  text-align: center;
+  margin: 0 0 1pt;
+  line-height: 1.2;
+}
+
+p.article-author {
+  font-style: italic;
+  font-size: 9pt;
+  text-align: center;
+  color: #555555;
+  margin: 0 0 6pt;
+}
+
+hr.author-rule {
+  width: 30%;
+  margin: 4pt auto 8pt;
+  border: none;
+  border-top: 0.4pt solid #aaaaaa;
+}
+
+h2.section-heading {
+  font-size: 11pt;
+  font-weight: bold;
+  margin-top: 14pt;
+  margin-bottom: 6pt;
+  page-break-after: avoid;
+}
+
+h3.subsection-heading {
+  font-size: 11pt;
+  font-style: italic;
+  margin-top: 12pt;
+  margin-bottom: 6pt;
+  page-break-after: avoid;
+}
+
+p.body-text {
+  font-size: 11pt;
+  line-height: 1.15;
+  text-align: justify;
+  margin: 0 0 6pt;
+}
+
+blockquote {
+  font-style: italic;
+  font-size: 11pt;
+  line-height: 1.15;
+  margin: 6pt 24pt;
+  padding: 0;
+  color: #1a1a1a;
+}
+
+ul.article-list {
+  margin: 0 0 3pt 18pt;
+  padding: 0;
+}
+
+ul.article-list li {
+  font-size: 11pt;
+  line-height: 1.15;
+  margin-bottom: 2pt;
+}
+
+p.footnote, p.endmatter {
+  font-size: 10pt;
+  line-height: 1.1;
+  color: #333333;
+  margin: 0 0 2pt;
+}
+
+/* ---- RTL (Hebrew) ---- */
+.rtl {
+  direction: rtl;
+  unicode-bidi: embed;
+  text-align: right;
+}
+
+blockquote.rtl {
+  margin: 6pt 0 6pt 24pt;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+span.translation {
+  font-style: italic;
+  color: #555555;
+  font-size: 9.5pt;
+}
+
+span[dir="rtl"] {
+  unicode-bidi: embed;
+}

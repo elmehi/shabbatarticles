@@ -1,0 +1,191 @@
+/* =============================================================
+   Aesthetic mode — book-like layout for Shabbat reading
+   ============================================================= */
+
+@font-face {
+  font-family: 'TNR';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT');
+}
+
+@page {
+  size: letter;
+  margin: 1in 1in 0.75in 1in;
+
+  @top-center {
+    content: string(article-title);
+    font-family: 'TNR', 'Times New Roman', Georgia, serif;
+    font-style: italic;
+    font-size: 8.5pt;
+    color: #aaaaaa;
+    padding-bottom: 4pt;
+    border-bottom: 0.3pt solid #dddddd;
+  }
+
+  @bottom-center {
+    content: counter(page);
+    font-family: 'TNR', 'Times New Roman', Georgia, serif;
+    font-style: italic;
+    font-size: 9pt;
+    color: #999999;
+  }
+}
+
+@page :first {
+  @top-center { content: none; }
+}
+
+body {
+  font-family: 'TNR', 'Times New Roman', Georgia, serif;
+  font-size: 11pt;
+  line-height: 1.45;
+  color: #1a1a1a;
+}
+
+/* Running header string */
+h1.article-title {
+  string-set: article-title content();
+}
+
+/* ---- Article breaks ---- */
+article.page-break {
+  page-break-before: always;
+}
+
+/* ---- Title ---- */
+h1.article-title {
+  font-family: 'TNR', 'Times New Roman', Georgia, serif;
+  font-size: 20pt;
+  font-weight: bold;
+  text-align: center;
+  color: #1a1a1a;
+  margin-top: 48pt;
+  margin-bottom: 6pt;
+  line-height: 1.25;
+}
+
+/* ---- Author ---- */
+p.article-author {
+  font-family: 'TNR', 'Times New Roman', Georgia, serif;
+  font-style: italic;
+  font-size: 10.5pt;
+  text-align: center;
+  color: #555555;
+  margin: 0 0 4pt;
+}
+
+.ornamental-divider {
+  text-align: center;
+  color: #999999;
+  font-size: 8pt;
+  margin: 12pt 0 18pt;
+  letter-spacing: 8pt;
+}
+
+/* ---- Section headings ---- */
+h2.section-heading {
+  font-family: 'TNR', 'Times New Roman', Georgia, serif;
+  font-size: 11.5pt;
+  font-weight: bold;
+  color: #1a1a1a;
+  margin-top: 22pt;
+  margin-bottom: 4pt;
+  page-break-after: avoid;
+}
+
+h3.subsection-heading {
+  font-family: 'TNR', 'Times New Roman', Georgia, serif;
+  font-size: 11pt;
+  font-style: italic;
+  font-weight: bold;
+  color: #333333;
+  margin-top: 14pt;
+  margin-bottom: 3pt;
+  page-break-after: avoid;
+}
+
+/* ---- Body text ---- */
+p.body-text {
+  font-family: 'TNR', 'Times New Roman', Georgia, serif;
+  font-size: 11pt;
+  line-height: 1.45;
+  text-align: justify;
+  margin: 0 0 1pt;
+  text-indent: 20pt;
+  orphans: 3;
+  widows: 3;
+}
+
+/* First paragraph after heading/author: no indent */
+h1 + p.body-text,
+h2 + p.body-text,
+h3 + p.body-text,
+.ornamental-divider + p.body-text,
+.author-rule + p.body-text,
+p.article-author + p.body-text {
+  text-indent: 0;
+}
+
+/* ---- Block quotes ---- */
+blockquote {
+  font-family: 'TNR', 'Times New Roman', Georgia, serif;
+  font-style: italic;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  margin: 10pt 30pt 10pt 36pt;
+  padding-left: 10pt;
+  border-left: 1.5pt solid #cccccc;
+  color: #2a2a2a;
+}
+
+blockquote.source-citation {
+  border-left-color: #aaaaaa;
+}
+
+/* ---- Lists ---- */
+ul.article-list {
+  margin: 0 0 6pt 28pt;
+  padding: 0;
+}
+
+ul.article-list li {
+  font-family: 'TNR', 'Times New Roman', Georgia, serif;
+  font-size: 11pt;
+  line-height: 1.45;
+  margin-bottom: 3pt;
+}
+
+/* ---- Footnotes / endmatter ---- */
+p.footnote, p.endmatter {
+  font-family: 'TNR', 'Times New Roman', Georgia, serif;
+  font-size: 9.5pt;
+  line-height: 1.3;
+  color: #444444;
+  margin: 0 0 2pt;
+}
+
+/* ---- RTL (Hebrew) ---- */
+.rtl {
+  direction: rtl;
+  unicode-bidi: embed;
+  text-align: right;
+}
+
+blockquote.rtl {
+  margin: 10pt 36pt 10pt 30pt;
+  padding-right: 10pt;
+  padding-left: 0;
+  border-right: 1.5pt solid #cccccc;
+  border-left: none;
+}
+
+/* ---- Translation glosses ---- */
+span.translation {
+  font-style: italic;
+  color: #555555;
+  font-size: 9.5pt;
+}
+
+/* ---- Hebrew span inside mixed paragraph ---- */
+span[dir="rtl"] {
+  unicode-bidi: embed;
+}
